@@ -33,7 +33,7 @@
 namespace fs = std::filesystem;
 using namespace Gdiplus;
 
-static constexpr const wchar_t* kAppVersion = L"1.0.1";
+static constexpr const wchar_t* kAppVersion = L"1.0.2";
 static constexpr const wchar_t* kDotNet9Url =
     L"https://aka.ms/dotnet/9.0/windowsdesktop-runtime-win-x64.exe";
 static constexpr const wchar_t* kVbCableUrl = L"https://vb-audio.com/Cable/";

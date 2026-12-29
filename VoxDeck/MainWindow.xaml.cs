@@ -153,14 +153,7 @@ public partial class MainWindow : Window
     private void ShowWinRarSupportDialog()
     {
         var sup = _supportConfig;
-        var dlg = new Window
-        {
-            Title = "Apoie o BananaDesk — Estilo WinRAR",
-            Width = 500, SizeToContent = SizeToContent.Height,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = this,
-            Background = BrushFromHex("#1B1712"), Foreground = BrushFromHex("#F4EDE1"),
-            ResizeMode = ResizeMode.NoResize
-        };
+        var dlg = CreateThemedDialog("Apoie o BananaDesk — Estilo WinRAR", 530);
 
         var root = new StackPanel { Margin = new Thickness(22) };
 
@@ -561,13 +554,7 @@ public partial class MainWindow : Window
 
     private void PromptRenamePad(SoundPad pad)
     {
-        var dlg = new Window
-        {
-            Title = "Editar Som — BananaDesk", Width = 340, Height = 195,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = this,
-            Background = BrushFromHex("#1B1712"), Foreground = BrushFromHex("#F4EDE1"),
-            ResizeMode = ResizeMode.NoResize
-        };
+        var dlg = CreateThemedDialog("Editar Som — BananaDesk", 360);
         var sp = new StackPanel { Margin = new Thickness(16) };
         sp.Children.Add(new TextBlock { Text = "Nome do som:", Foreground = BrushFromHex("#B5A893"), Margin = new Thickness(0, 0, 0, 4) });
         var nameBox = new TextBox { Text = pad.Name, Margin = new Thickness(0, 0, 0, 10) };
@@ -968,14 +955,7 @@ public partial class MainWindow : Window
         var hw = _hwProfile ?? new HardwareProfile("GPU não verificada", 0, false, 8, HardwareTier.CpuOnly);
         string result = "cancel";
 
-        var dlg = new Window
-        {
-            Title = "Aviso de Desempenho — Motor IA do BananaDesk",
-            Width = 490, Height = 345,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = this,
-            Background = BrushFromHex("#1B1712"), Foreground = BrushFromHex("#F4EDE1"),
-            ResizeMode = ResizeMode.NoResize
-        };
+        var dlg = CreateThemedDialog("Aviso de Desempenho — Motor IA do BananaDesk", 520);
 
         var root = new StackPanel { Margin = new Thickness(20) };
         root.Children.Add(new TextBlock
@@ -1015,13 +995,13 @@ public partial class MainWindow : Window
         root.Children.Add(dontShow);
 
         var btnRow = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
-        var btnCancel = new Button { Content = "Cancelar", Style = (Style)FindResource("PillButton"), Margin = new Thickness(0, 0, 8, 0) };
+        var btnCancel = new Button { Content = "Cancelar", Style = (Style)FindResource("PillButton"), Margin = new Thickness(0, 0, 8, 0), IsCancel = true };
         btnCancel.Click += (_, _) => { result = "cancel"; dlg.Close(); };
 
         var btnFast = new Button { Content = "⚡ Usar Modo Rápido", Style = (Style)FindResource("PillButton"), Margin = new Thickness(0, 0, 8, 0) };
         btnFast.Click += (_, _) => { result = "fast"; dlg.Close(); };
 
-        var btnGo = new Button { Content = "Ligar IA Agora", Style = (Style)FindResource("BananaButton") };
+        var btnGo = new Button { Content = "Ligar IA Agora", Style = (Style)FindResource("BananaButton"), IsDefault = true };
         btnGo.Click += (_, _) => { result = "continue"; dlg.Close(); };
 
         btnRow.Children.Add(btnCancel);
@@ -1678,13 +1658,7 @@ public partial class MainWindow : Window
 
     private void SaveCustomPreset_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new Window
-        {
-            Title = "Salvar Preset de Voz — BananaDesk", Width = 340, Height = 175,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = this,
-            Background = BrushFromHex("#1B1712"), Foreground = BrushFromHex("#F4EDE1"),
-            ResizeMode = ResizeMode.NoResize
-        };
+        var dlg = CreateThemedDialog("Salvar Preset de Voz — BananaDesk", 360);
         var sp = new StackPanel { Margin = new Thickness(16) };
         sp.Children.Add(new TextBlock { Text = "Nome da sua voz customizada:", Foreground = BrushFromHex("#B5A893"), Margin = new Thickness(0, 0, 0, 6) });
         var box = new TextBox { Text = "Minha Voz", Margin = new Thickness(0, 0, 0, 12) };
@@ -1910,6 +1884,24 @@ public partial class MainWindow : Window
         _trayIcon.ContextMenuStrip = menu;
     }
 
+    private Window CreateThemedDialog(string title, double width)
+    {
+        var dlg = new Window
+        {
+            Title = title,
+            Width = width,
+            SizeToContent = SizeToContent.Height,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Owner = this,
+            Background = BrushFromHex("#1B1712"),
+            Foreground = BrushFromHex("#F4EDE1"),
+            ResizeMode = ResizeMode.NoResize,
+            Icon = Icon
+        };
+        dlg.SourceInitialized += (_, _) => ApplyDarkTitlebar(dlg);
+        return dlg;
+    }
+
     private void ApplyBananaLabWindowChrome()
     {
         try
@@ -1917,8 +1909,17 @@ public partial class MainWindow : Window
             string icoPath = Path.Combine(AppContext.BaseDirectory, "app.ico");
             if (File.Exists(icoPath))
                 Icon = BitmapFrame.Create(new Uri(icoPath, UriKind.Absolute));
+            ApplyDarkTitlebar(this);
+        }
+        catch { }
+    }
 
-            IntPtr hwnd = new WindowInteropHelper(this).Handle;
+    private static void ApplyDarkTitlebar(Window window)
+    {
+        try
+        {
+            IntPtr hwnd = new WindowInteropHelper(window).Handle;
+            if (hwnd == IntPtr.Zero) return;
             int dark = 1;
             DwmSetWindowAttribute(hwnd, 20, ref dark, sizeof(int));          // DWMWA_USE_IMMERSIVE_DARK_MODE
             int captionColor = 0x0012171B;                                    // #1B1712 (BGR)
