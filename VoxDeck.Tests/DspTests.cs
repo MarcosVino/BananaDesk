@@ -264,4 +264,30 @@ public class DspTests
         Assert.True(heavyUltra);
         Assert.False(critUltra);
     }
+
+    [Fact]
+    public void SupportManager_FollowsPoliteWinRarCadence()
+    {
+        var sup = new SupportConfig { Enabled = true, RemindAfterLaunches = 3, RemindEveryDays = 5 };
+        var now = new DateTime(2026, 12, 29, 18, 0, 0, DateTimeKind.Utc);
+
+        // Launches 1 and 2 never nag
+        var cfg = new AppConfig { LaunchCount = 2 };
+        Assert.False(SupportManager.ShouldShowPeriodicReminder(cfg, sup, now));
+
+        // Launch 3 shows reminder
+        cfg.LaunchCount = 3;
+        Assert.True(SupportManager.ShouldShowPeriodicReminder(cfg, sup, now));
+
+        // Respects 5-day cooldown after showing
+        cfg.LastSupportPromptUtc = now.AddDays(-2).ToString("O");
+        Assert.False(SupportManager.ShouldShowPeriodicReminder(cfg, sup, now));
+        cfg.LastSupportPromptUtc = now.AddDays(-6).ToString("O");
+        Assert.True(SupportManager.ShouldShowPeriodicReminder(cfg, sup, now));
+
+        // Supporters get 90-day quiet grace period
+        cfg.IsSupporter = true;
+        cfg.LastSupportPromptUtc = now.AddDays(-30).ToString("O");
+        Assert.False(SupportManager.ShouldShowPeriodicReminder(cfg, sup, now));
+    }
 }

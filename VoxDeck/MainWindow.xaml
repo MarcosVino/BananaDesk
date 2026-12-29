@@ -61,22 +61,30 @@
                     <RadioButton x:Name="NavSettings"   Style="{StaticResource NavButton}" Content="⚙️   Áudio &amp; Discord" Checked="Nav_Checked" />
                 </StackPanel>
 
-                <!-- Bottom Live Engine Telemetry Card -->
-                <Border DockPanel.Dock="Bottom" Margin="12" Padding="12" CornerRadius="12" Background="#241F18" BorderBrush="#332C23" BorderThickness="1">
-                    <StackPanel>
-                        <DockPanel Margin="0,0,0,5">
-                            <Border x:Name="EnginePill" DockPanel.Dock="Right" Background="#248DBF6A" BorderBrush="#6B8DBF6A" BorderThickness="1" CornerRadius="6" Padding="6,1">
-                                <TextBlock x:Name="EnginePillText" Text="LIVE" FontSize="9" FontWeight="Bold" Foreground="#8DBF6A" />
-                            </Border>
-                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <Ellipse x:Name="EngineStatusDot" Width="8" Height="8" Fill="#8DBF6A" VerticalAlignment="Center" Margin="0,0,6,0" />
-                                <TextBlock Text="MOTOR DE ÁUDIO" FontSize="10" FontWeight="Bold" Foreground="#A89C8B" />
-                            </StackPanel>
-                        </DockPanel>
-                        <TextBlock x:Name="EngineStatusText" Text="Iniciando..." FontSize="11.5" Foreground="#F4EDE1" TextWrapping="Wrap" />
-                        <TextBlock x:Name="MemoryUsageText" Text="RAM: -- MB" FontSize="10.5" FontWeight="SemiBold" Foreground="#F5C842" Margin="0,6,0,0" />
-                    </StackPanel>
-                </Border>
+                <!-- Bottom Live Engine Telemetry Card + WinRAR-style Support Button -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="12,0,12,12">
+                    <Button x:Name="BtnSidebarSupport" Style="{StaticResource PillButton}"
+                            Content="💛 Apoiar o BananaDesk" FontSize="12" Padding="10,6" MinHeight="32"
+                            Margin="0,0,0,8" BorderBrush="#4DF5C842" Foreground="#F5C842"
+                            ToolTip="100% gratuito para sempre (estilo WinRAR) — clique para apoiar o projeto!"
+                            Click="OpenSupportDialog_Click" />
+
+                    <Border Padding="12" CornerRadius="12" Background="#241F18" BorderBrush="#332C23" BorderThickness="1">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,5">
+                                <Border x:Name="EnginePill" DockPanel.Dock="Right" Background="#248DBF6A" BorderBrush="#6B8DBF6A" BorderThickness="1" CornerRadius="6" Padding="6,1">
+                                    <TextBlock x:Name="EnginePillText" Text="LIVE" FontSize="9" FontWeight="Bold" Foreground="#8DBF6A" />
+                                </Border>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse x:Name="EngineStatusDot" Width="8" Height="8" Fill="#8DBF6A" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                    <TextBlock Text="MOTOR DE ÁUDIO" FontSize="10" FontWeight="Bold" Foreground="#A89C8B" />
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock x:Name="EngineStatusText" Text="Iniciando..." FontSize="11.5" Foreground="#F4EDE1" TextWrapping="Wrap" />
+                            <TextBlock x:Name="MemoryUsageText" Text="RAM: -- MB" FontSize="10.5" FontWeight="SemiBold" Foreground="#F5C842" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
             </DockPanel>
         </Border>
 

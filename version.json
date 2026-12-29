@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.0",
+    "version":  "1.0.1",
     "size":  "~1.06 MB",
-    "url":  "https://github.com/MarcosVino/BananaDesk/releases/download/v1.0.0/BananaDesk.exe",
-    "setupUrl":  "https://github.com/MarcosVino/BananaDesk/releases/download/v1.0.0/BananaDesk-Setup.exe",
-    "notes":  "v1.0.0: Lançamento oficial do BananaDesk (Família BananaLab) — Soundboard instantâneo, Voicebox em tempo real, Clonagem IA Ultra 44.1kHz sob demanda, minerador de lives sem limite e atualizações automáticas.",
-    "sha256":  "9623edaa1401a473211ed0fe7626ab7d5807257a6db2892ec89dd03992e2cb86"
+    "url":  "https://github.com/MarcosVino/BananaDesk/releases/download/v1.0.1/BananaDesk.exe",
+    "setupUrl":  "https://github.com/MarcosVino/BananaDesk/releases/download/v1.0.1/BananaDesk-Setup.exe",
+    "notes":  "v1.0.1: Sistema de apoio voluntário estilo WinRAR (100% grátis p/ sempre, configurável via Pix/link remoto) + Landing Page oficial BananaDesk.",
+    "sha256":  "3823cd65779cc4dc22fcbfb584f9a1954b750d481685b27e896445beb33e9b95"
 }

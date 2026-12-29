@@ -26,6 +26,7 @@ public partial class MainWindow : Window
 
     private AppConfig _config = new();
     private HardwareProfile? _hwProfile;
+    private SupportConfig _supportConfig = new();
     private UpdateCheckResult? _pendingUpdate;
     private WinForms.NotifyIcon? _trayIcon;
     private bool _isInitializing = true;
@@ -79,6 +80,10 @@ public partial class MainWindow : Window
         Task.Run(() => _store.PreloadAll(_config.SoundPads));
 
         _isInitializing = false;
+        _config.LaunchCount++;
+        SaveConfigSafe();
+        UpdateSupporterBadgeUi();
+
         SidebarVersionText.Text = $" • v{AppUpdater.CurrentVersion}";
         SettingsVersionTitle.Text = $"🍌 BananaDesk v{AppUpdater.CurrentVersion} — Família BananaLab";
         RestartAudioEngine();
@@ -87,7 +92,7 @@ public partial class MainWindow : Window
         if (App.StartMinimizedToTray)
             Hide();
 
-        // Detect GPU/VRAM & check GitHub Releases silently in background (zero startup slowdown)
+        // Detect GPU/VRAM, check GitHub Releases & fetch remote support config silently
         _ = InitializeHardwareAndUpdatesAsync();
     }
 
@@ -110,8 +115,176 @@ public partial class MainWindow : Window
         }
         catch { }
 
+        try { _supportConfig = await SupportManager.FetchConfigAsync(); } catch { }
+
         await Task.Delay(2500);
         await CheckUpdatesInternalAsync(silent: true);
+
+        // Polite WinRAR-style periodic donation prompt (never interrupts --tray startup or 1st/2nd open)
+        if (!App.StartMinimizedToTray && SupportManager.ShouldShowPeriodicReminder(_config, _supportConfig, DateTime.UtcNow))
+        {
+            await Task.Delay(2000);
+            Dispatcher.Invoke(() =>
+            {
+                if (IsVisible && WindowState != WindowState.Minimized)
+                {
+                    _config.LastSupportPromptUtc = DateTime.UtcNow.ToString("O");
+                    SaveConfigSafe();
+                    ShowWinRarSupportDialog();
+                }
+            });
+        }
+    }
+
+    private void UpdateSupporterBadgeUi()
+    {
+        if (BtnSidebarSupport == null) return;
+        BtnSidebarSupport.Content = _config.IsSupporter
+            ? "💛 Apoiador BananaLab"
+            : "💛 Apoiar o BananaDesk";
+    }
+
+    private async void OpenSupportDialog_Click(object sender, RoutedEventArgs e)
+    {
+        try { _supportConfig = await SupportManager.FetchConfigAsync(); } catch { }
+        ShowWinRarSupportDialog();
+    }
+
+    private void ShowWinRarSupportDialog()
+    {
+        var sup = _supportConfig;
+        var dlg = new Window
+        {
+            Title = "Apoie o BananaDesk — Estilo WinRAR",
+            Width = 500, SizeToContent = SizeToContent.Height,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner, Owner = this,
+            Background = BrushFromHex("#1B1712"), Foreground = BrushFromHex("#F4EDE1"),
+            ResizeMode = ResizeMode.NoResize
+        };
+
+        var root = new StackPanel { Margin = new Thickness(22) };
+
+        // WinRAR humor pill
+        var pill = new Border
+        {
+            HorizontalAlignment = HorizontalAlignment.Left,
+            Background = BrushFromHex("#24F5C842"),
+            BorderBrush = BrushFromHex("#66F5C842"),
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(6),
+            Padding = new Thickness(9, 3, 9, 3),
+            Margin = new Thickness(0, 0, 0, 10),
+            Child = new TextBlock
+            {
+                Text = $"🍌 LICENÇA ESTILO WINRAR • ABERTURA #{Math.Max(1, _config.LaunchCount)} (GRÁTIS INFINITO)",
+                FontSize = 10, FontWeight = FontWeights.Bold, Foreground = BrushFromHex("#F5C842")
+            }
+        };
+        root.Children.Add(pill);
+
+        root.Children.Add(new TextBlock
+        {
+            Text = sup.Title,
+            FontSize = 18, FontWeight = FontWeights.Bold, Foreground = BrushFromHex("#F4EDE1"),
+            TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8)
+        });
+
+        root.Children.Add(new TextBlock
+        {
+            Text = sup.Subtitle,
+            FontSize = 12.5, Foreground = BrushFromHex("#B5A893"),
+            TextWrapping = TextWrapping.Wrap, LineHeight = 19, Margin = new Thickness(0, 0, 0, 14)
+        });
+
+        // Pix Copy Box (shown automatically whenever pixKey is filled in site/support.json!)
+        if (!string.IsNullOrWhiteSpace(sup.PixKey))
+        {
+            var pixCard = new Border
+            {
+                Background = BrushFromHex("#241F18"),
+                BorderBrush = BrushFromHex("#4DF5C842"),
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(10),
+                Padding = new Thickness(12, 10, 12, 10),
+                Margin = new Thickness(0, 0, 0, 14)
+            };
+            var pixDock = new DockPanel();
+            var copyBtn = new Button
+            {
+                Content = "📋 Copiar Pix",
+                Style = (Style)FindResource("BananaButton"),
+                Padding = new Thickness(12, 5, 12, 5),
+                MinHeight = 30, FontSize = 12
+            };
+            copyBtn.Click += (_, _) =>
+            {
+                try { Clipboard.SetText(sup.PixKey); copyBtn.Content = "✅ Pix Copiado!"; } catch { }
+            };
+            DockPanel.SetDock(copyBtn, Dock.Right);
+
+            var pixInfo = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0) };
+            pixInfo.Children.Add(new TextBlock { Text = sup.PixLabel, FontSize = 10.5, FontWeight = FontWeights.Bold, Foreground = BrushFromHex("#F5C842") });
+            pixInfo.Children.Add(new TextBlock { Text = sup.PixKey, FontSize = 12.5, Foreground = BrushFromHex("#F4EDE1"), TextTrimming = TextTrimming.CharacterEllipsis });
+
+            pixDock.Children.Add(copyBtn);
+            pixDock.Children.Add(pixInfo);
+            pixCard.Child = pixDock;
+            root.Children.Add(pixCard);
+        }
+
+        var btnRow = new DockPanel { Margin = new Thickness(0, 4, 0, 0) };
+
+        var btnThanks = new Button
+        {
+            Content = _config.IsSupporter ? "💛 Obrigado pelo apoio!" : "✨ Já apoiei!",
+            Style = (Style)FindResource("PillButton"),
+            Padding = new Thickness(11, 7, 11, 7), FontSize = 12,
+            ToolTip = "Desbloqueia o selo de Apoiador e silencia lembretes por 90 dias"
+        };
+        btnThanks.Click += (_, _) =>
+        {
+            _config.IsSupporter = true;
+            _config.LastSupportPromptUtc = DateTime.UtcNow.ToString("O");
+            SaveConfigSafe();
+            UpdateSupporterBadgeUi();
+            dlg.Close();
+        };
+        DockPanel.SetDock(btnThanks, Dock.Left);
+
+        var rightBtns = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
+        var btnFree = new Button
+        {
+            Content = "Continuar Grátis",
+            Style = (Style)FindResource("PillButton"),
+            Margin = new Thickness(0, 0, 8, 0)
+        };
+        btnFree.Click += (_, _) => dlg.Close();
+
+        var btnDonate = new Button
+        {
+            Content = sup.DonateButtonLabel,
+            Style = (Style)FindResource("BananaButton")
+        };
+        btnDonate.Click += (_, _) =>
+        {
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(sup.DonateUrl))
+                    Process.Start(new ProcessStartInfo(sup.DonateUrl) { UseShellExecute = true });
+            }
+            catch { }
+            dlg.Close();
+        };
+
+        rightBtns.Children.Add(btnFree);
+        rightBtns.Children.Add(btnDonate);
+
+        btnRow.Children.Add(btnThanks);
+        btnRow.Children.Add(rightBtns);
+        root.Children.Add(btnRow);
+
+        dlg.Content = root;
+        dlg.ShowDialog();
     }
 
     // --- Audio Routing & Persistence ---

@@ -110,6 +110,12 @@ public sealed class AppConfig
     public bool AiAutoF0 { get; set; } = true;
     public float AiPitchShift { get; set; } = 0.0f;
     public bool AiWarningDismissed { get; set; }
+
+    // WinRAR-style friendly donation reminder tracking
+    public int LaunchCount { get; set; }
+    public string? LastSupportPromptUtc { get; set; }
+    public bool IsSupporter { get; set; }
+
     public List<AiVoiceProfile> AiVoices { get; set; } = [];
 }
 

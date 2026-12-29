@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>BananaDesk — Modulador de Voz, Soundboard &amp; Clonagem IA (BananaLab)</title>
+    <meta
+      name="description"
+      content="BananaDesk (Família BananaLab): Soundboard instantâneo com atalhos em jogos, 12 efeitos de voz em tempo real e clonagem de voz por IA Ultra 44.1kHz local. Ultra leve (~1,4 MB) e 100% gratuito!"
+    />
+    <link rel="icon" type="image/png" href="./logo.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#topo" aria-label="BananaDesk">
+          <img src="./logo.png" width="32" height="32" alt="Logo BananaDesk" />
+          <span>BananaDesk</span>
+          <span class="brand-family">BananaLab</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#recursos">Recursos</a>
+          <a href="#vozes-ia">Vozes IA</a>
+          <a href="#apoiar">💛 Apoiar</a>
+          <a
+            href="https://github.com/MarcosVino/BananaDesk/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Versões</a
+          >
+          <a
+            id="nav-dl"
+            class="nav-app-link"
+            href="https://github.com/MarcosVino/BananaDesk/releases/latest/download/BananaDesk-Setup.exe"
+            >Baixar Grátis</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="topo">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="release-line num">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="release-meta">Windows 10 e 11 · v1.0.1 · ~1,4 MB · 100% Grátis</span>
+            </div>
+
+            <h1>
+              Mude sua voz no Discord e dispare sons
+              <span class="hl">sem pesar no seu PC.</span>
+            </h1>
+
+            <p class="lead">
+              O <strong>BananaDesk</strong> é o estúdio de voz da família
+              <strong>BananaLab</strong>: instalação ultra leve de <strong>~1,4 MB</strong>
+              com Soundboard com atalhos dentro de jogos, 12 efeitos DSP em tempo real e
+              <strong>Clonagem de Voz IA Ultra 44.1kHz</strong> rodando 100% local na sua GPU
+              — <strong>sem assinatura e sem pagar R$ 1</strong>.
+            </p>
+
+            <div class="cta-row">
+              <a
+                id="dl-setup"
+                class="btn btn-primary"
+                href="https://github.com/MarcosVino/BananaDesk/releases/latest/download/BananaDesk-Setup.exe"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="dl-label">Baixar Instalador v1.0.1 (1,4 MB)</span>
+              </a>
+
+              <a
+                id="dl-zip"
+                class="btn btn-secondary"
+                href="https://github.com/MarcosVino/BananaDesk/releases/latest/download/BananaDesk-Setup.zip"
+              >
+                📦 Versão ZIP (640 KB p/ Discord)
+              </a>
+            </div>
+
+            <div class="hero-pills">
+              <span>0 MB VRAM no modo normal</span>
+              <span>Atalhos globais em tela cheia</span>
+              <span>IA Ultra 44.1kHz sob demanda</span>
+              <span>Auto-update automático</span>
+            </div>
+
+            <p class="smartscreen-note">
+              <strong>Primeira abertura no Windows:</strong> se aparecer a tela
+              azul do SmartScreen (<em>"O Windows protegeu o computador"</em>),
+              clique em <strong>Mais informações</strong> e depois em
+              <strong>Executar assim mesmo</strong>. Isso só ocorre porque o
+              BananaDesk é independente e gratuito (sem certificado pago).
+            </p>
+          </div>
+
+          <!-- Interactive App Preview -->
+          <div class="preview" aria-label="Prévia interativa do BananaDesk">
+            <div class="preview-top">
+              <div class="preview-brand">
+                <img src="./logo.png" width="22" height="22" alt="" />
+                <strong>BananaDesk</strong>
+              </div>
+              <div class="preview-tabs" role="tablist">
+                <button class="preview-tab active" data-tab="sb" type="button">🎹 Soundboard</button>
+                <button class="preview-tab" data-tab="vb" type="button">🎭 Voicebox</button>
+                <button class="preview-tab" data-tab="ai" type="button">🧬 Vozes IA</button>
+              </div>
+              <span class="preview-pill">LIVE 48kHz</span>
+            </div>
+
+            <div class="preview-body">
+              <div id="mock-panel-sb" class="mock-grid">
+                <button class="mock-pad active" data-badge="📢 Airhorn MLG" type="button">
+                  <span class="mock-pad-emoji">📢</span>
+                  <strong>Airhorn MLG</strong>
+                  <small>Ctrl+NumPad1</small>
+                </button>
+                <button class="mock-pad" data-badge="💥 Vine Boom" type="button">
+                  <span class="mock-pad-emoji">💥</span>
+                  <strong>Vine Boom</strong>
+                  <small>Ctrl+NumPad2</small>
+                </button>
+                <button class="mock-pad" data-badge="🎺 Sad Trombone" type="button">
+                  <span class="mock-pad-emoji">🎺</span>
+                  <strong>Sad Trombone</strong>
+                  <small>Ctrl+NumPad3</small>
+                </button>
+                <button class="mock-pad" data-badge="🤬 Censura (Bip)" type="button">
+                  <span class="mock-pad-emoji">🤬</span>
+                  <strong>Censura (Bip)</strong>
+                  <small>Ctrl+NumPad4</small>
+                </button>
+                <button class="mock-pad" data-badge="🥁 Ba Dum Tss" type="button">
+                  <span class="mock-pad-emoji">🥁</span>
+                  <strong>Ba Dum Tss</strong>
+                  <small>Ctrl+NumPad5</small>
+                </button>
+                <button class="mock-pad" data-badge="🚨 Sirene Alerta" type="button">
+                  <span class="mock-pad-emoji">🚨</span>
+                  <strong>Sirene Alerta</strong>
+                  <small>Ctrl+NumPad6</small>
+                </button>
+              </div>
+
+              <div id="mock-panel-vb" class="mock-grid" style="display: none">
+                <button class="mock-pad active" data-badge="🤖 Robô Cyber" type="button">
+                  <span class="mock-pad-emoji">🤖</span>
+                  <strong>Robô Cyber</strong>
+                  <small>Modulador metálico</small>
+                </button>
+                <button class="mock-pad" data-badge="👹 Demônio" type="button">
+                  <span class="mock-pad-emoji">👹</span>
+                  <strong>Demônio</strong>
+                  <small>Sub-oitava + caverna</small>
+                </button>
+                <button class="mock-pad" data-badge="📻 Rádio / Polícia" type="button">
+                  <span class="mock-pad-emoji">📻</span>
+                  <strong>Rádio / Polícia</strong>
+                  <small>Walkie-talkie + chiado</small>
+                </button>
+                <button class="mock-pad" data-badge="🐿️ Esquilo" type="button">
+                  <span class="mock-pad-emoji">🐿️</span>
+                  <strong>Esquilo</strong>
+                  <small>Pitch +7 semitons</small>
+                </button>
+                <button class="mock-pad" data-badge="💥 Mic Estourado" type="button">
+                  <span class="mock-pad-emoji">💥</span>
+                  <strong>Mic Estourado</strong>
+                  <small>Bass boost c/ limiter</small>
+                </button>
+                <button class="mock-pad" data-badge="🏔️ Caverna" type="button">
+                  <span class="mock-pad-emoji">🏔️</span>
+                  <strong>Caverna</strong>
+                  <small>Reverb gigante</small>
+                </button>
+              </div>
+
+              <div id="mock-panel-ai" style="display: none">
+                <div class="mock-grid">
+                  <button class="mock-pad active" data-badge="🧬 IA: Locutor Épico BR" type="button">
+                    <span class="mock-pad-emoji">🎙️</span>
+                    <strong>Locutor Épico BR</strong>
+                    <small>Ultra 44.1kHz PT-BR</small>
+                  </button>
+                  <button class="mock-pad" data-badge="🧬 IA: Brasileira Natural" type="button">
+                    <span class="mock-pad-emoji">👩</span>
+                    <strong>Brasileira Natural</strong>
+                    <small>Ultra 44.1kHz PT-BR</small>
+                  </button>
+                  <button class="mock-pad" data-badge="🧬 IA: Narrador Futebol" type="button">
+                    <span class="mock-pad-emoji">⚽</span>
+                    <strong>Narrador Futebol</strong>
+                    <small>Ultra 44.1kHz PT-BR</small>
+                  </button>
+                  <button class="mock-pad" data-badge="🧬 IA: Vilão Dramático" type="button">
+                    <span class="mock-pad-emoji">😈</span>
+                    <strong>Vilão Dramático</strong>
+                    <small>Timbre grave profundo</small>
+                  </button>
+                  <button class="mock-pad" data-badge="🧬 IA: Anime Feminina" type="button">
+                    <span class="mock-pad-emoji">🌸</span>
+                    <strong>Anime Feminina</strong>
+                    <small>Clone zero-shot</small>
+                  </button>
+                  <button class="mock-pad" data-badge="🧬 IA: Seu Clone" type="button">
+                    <span class="mock-pad-emoji">➕</span>
+                    <strong>Arraste Áudio/Live</strong>
+                    <small>Sem limite de duração</small>
+                  </button>
+                </div>
+                <div class="mock-ai-note">
+                  <span>💎 Ultra 44.1kHz F0 • Preserva risadas e entonação real</span>
+                  <strong class="num">R$ 0,00</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-dock">
+              <div class="vu-wrap">
+                <div class="vu-label">
+                  <span>MIC → DISCORD</span>
+                  <b id="mock-badge">📢 Airhorn MLG</b>
+                </div>
+                <div class="vu-track">
+                  <div id="mock-vu" class="vu-fill"></div>
+                </div>
+              </div>
+              <div class="dock-chips">
+                <span class="dock-chip on">🎭 Modulador</span>
+                <span class="dock-chip on">🎧 Me Ouvir</span>
+                <span class="dock-stop">⏹ PARAR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="como-funciona" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Funcionando no Discord em 1 minuto</h2>
+            <p class="section-sub">
+              Sem conta obrigatória, sem assinatura e sem deixar seu PC lento.
+            </p>
+          </div>
+          <ol class="steps">
+            <li>
+              <span class="step-num num">01</span>
+              <h3>Instale em segundos (~1,4 MB)</h3>
+              <p>
+                Abra o <strong>BananaDesk-Setup.exe</strong>. Ele instala direto na sua pasta de
+                usuário (sem precisar de admin), cria atalhos e verifica o ambiente automaticamente.
+              </p>
+            </li>
+            <li>
+              <span class="step-num num">02</span>
+              <h3>Selecione o VB-Cable no Discord</h3>
+              <p>
+                Em <strong>Voz e Vídeo → Entrada</strong> no Discord, escolha
+                <strong>CABLE Output (VB-Audio)</strong> e desative o Krisp para seus memes e
+                efeitos passarem limpos.
+              </p>
+            </li>
+            <li>
+              <span class="step-num num">03</span>
+              <h3>Brinque com sons, efeitos e clones IA</h3>
+              <p>
+                Arraste qualquer <code>.mp3</code>, <code>.wav</code> ou <code>.ogg</code> para o
+                Soundboard, configure atalhos globais para jogos ou ligue a IA sob demanda quando
+                quiser clonar vozes.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="recursos" class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Tudo que um Voicemod pago cobra — só que leve e gratuito</h2>
+            <p class="section-sub">
+              Construído nativamente para Windows com WASAPI 48 kHz de baixa latência.
+            </p>
+          </div>
+          <div class="features">
+            <article class="feat">
+              <span class="feat-tag">Soundboard</span>
+              <h3>Atalhos globais dentro de jogos</h3>
+              <p>
+                Dispare memes e efeitos sonoros mesmo jogando em tela cheia (CS2, Valorant, GTA),
+                com botão de pânico <strong>Parar Tudo</strong> e volume separado para Discord e fone.
+              </p>
+            </article>
+            <article class="feat">
+              <span class="feat-tag">Voicebox DSP</span>
+              <h3>12 efeitos em tempo real + Voice Lab</h3>
+              <p>
+                Robô Cyber, Demônio, Esquilo, Rádio/Polícia, Caverna, Megafone, 8-Bit e Mic
+                Estourado (com limiter seguro), além de sliders para criar e salvar suas próprias
+                vozes.
+              </p>
+            </article>
+            <article class="feat">
+              <span class="feat-tag">Leveza extrema</span>
+              <h3>0 MB de VRAM enquanto você joga</h3>
+              <p>
+                Sem navegador pesado escondido atrás. O app base consome pouquíssima RAM e o
+                <strong>Módulo IA só é baixado e ligado se você quiser</strong>, com avisos de
+                hardware inteligentes.
+              </p>
+            </article>
+            <article class="feat">
+              <span class="feat-tag">IA Ultra 44.1kHz</span>
+              <h3>Clonagem instantânea sem treinar</h3>
+              <p>
+                Arraste um áudio de voz e fale ao vivo com <strong>Seed-VC + BigVGAN v2 44.1kHz</strong>
+                e <strong>RMVPE Auto-Tom</strong>, preservando suas risadas e entonação humana real.
+              </p>
+            </article>
+            <article class="feat">
+              <span class="feat-tag">Sem limite</span>
+              <h3>Minerador de lives e vídeos inteiros</h3>
+              <p>
+                Aceita <code>.mp3</code>, <code>.wav</code>, <code>.mp4</code>, <code>.mkv</code>
+                de qualquer duração! O minerador em streaming encontra os 60s de fala mais limpos
+                para criar um super-embedding fiel.
+              </p>
+            </article>
+            <article class="feat">
+              <span class="feat-tag">Auto-Update</span>
+              <h3>Atualiza sozinho com SHA-256</h3>
+              <p>
+                Nada de ficar baixando 300 versões diferentes. Quando sai novidade no GitHub, o
+                BananaDesk avisa no topo da tela, valida SHA-256 e atualiza em 1 clique.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="vozes-ia" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Motor IA sob demanda: escolha entre máxima fidelidade ou leveza</h2>
+            <p class="section-sub">
+              O BananaDesk detecta sua GPU/VRAM automaticamente e avisa se uma configuração puder
+              afetar FPS em jogos pesados. Já vem com <strong>16 vozes prontas</strong> (8 brasileiras
+              nativas) + modo <strong>Clonar Frase → Soundboard</strong> em qualidade estúdio.
+            </p>
+          </div>
+          <div class="tiers">
+            <div class="tier featured">
+              <div class="tier-head">
+                <h3>💎 Ultra 44.1kHz F0</h3>
+                <span class="tier-vram num">~1.9 GB VRAM</span>
+              </div>
+              <p>
+                Whisper-Small + 17L U-DiT + RMVPE Auto-Tom + BigVGAN v2 44.1kHz. Preserva emoções,
+                risadas e agudos reais — máximo realismo humano.
+              </p>
+            </div>
+            <div class="tier">
+              <div class="tier-head">
+                <h3>🏆 Estúdio HD 22k</h3>
+                <span class="tier-vram num">~1.2 GB VRAM</span>
+              </div>
+              <p>
+                Whisper-Small + WaveNet + BigVGAN v2 22kHz. Equilíbrio excelente entre naturalidade
+                e desempenho em placas intermediárias.
+              </p>
+            </div>
+            <div class="tier">
+              <div class="tier-head">
+                <h3>⚡ Modo Rápido</h3>
+                <span class="tier-vram num">~0.7 GB VRAM</span>
+              </div>
+              <p>
+                XLSR-Tiny + HiFT-GAN. Menor latência possível para conversar durante partidas
+                competitivas sem pesar na placa de vídeo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="apoiar" class="section section-alt">
+        <div class="wrap">
+          <div class="support-card">
+            <div>
+              <span class="winrar-badge">🍌 LICENÇA ESTILO WINRAR • 100% GRÁTIS PARA SEMPRE</span>
+              <h2>Sem mensalidade. Apoie só se o BananaDesk te fez rir no Discord!</h2>
+              <p>
+                Diferente de apps que travam metade das vozes atrás de assinatura mensal, no
+                <strong>BananaDesk</strong> todos os recursos são liberados de graça para todo
+                mundo — para sempre. Se você curtiu o projeto e quiser pagar um café para ajudar
+                nas próximas atualizações da família <strong>BananaLab</strong>, qualquer valor é
+                muito bem-vindo!
+              </p>
+              <div class="compare-pills">
+                <span class="compare-pill">Outros apps: R$ 25–45 / mês</span>
+                <span class="compare-pill free">🍌 BananaDesk: R$ 0,00 para sempre</span>
+              </div>
+            </div>
+
+            <div class="support-box">
+              <strong style="font-size: 15px">💛 Quero apoiar o projeto</strong>
+              <p id="support-desc" style="margin: 0; font-size: 13px; color: var(--text-2)">
+                Carregando opções de apoio...
+              </p>
+
+              <div id="pix-container" class="pix-row" style="display: none">
+                <code id="pix-value"></code>
+                <button id="copy-pix-btn" class="btn btn-primary" style="height: 32px; padding: 0 12px; font-size: 12px" type="button">
+                  📋 Copiar Pix
+                </button>
+              </div>
+
+              <a
+                id="donate-link-btn"
+                class="btn btn-primary"
+                href="https://github.com/MarcosVino/BananaDesk"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="width: 100%"
+              >
+                ⭐ Deixar uma estrela no GitHub (Grátis!)
+              </a>
+
+              <span class="support-footnote">
+                Mesmo sem doar, você continua com 100% das funções, clonagem IA ilimitada e
+                atualizações automáticas — palavra de banana. 🍌
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>BananaDesk · Família BananaLab · Windows 10 e 11 (x64)</span>
+        <div class="footer-links">
+          <a href="https://marcosvino.github.io/BananaLive/" target="_blank" rel="noopener noreferrer">BananaLab</a>
+          <a href="https://github.com/MarcosVino/BananaDesk" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/MarcosVino/BananaDesk/releases/latest" target="_blank" rel="noopener noreferrer">Notas da versão</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Interactive Hero Preview (tabs + clicking pads animates VU meter)
+      const tabs = document.querySelectorAll('.preview-tab');
+      const panels = {
+        sb: document.getElementById('mock-panel-sb'),
+        vb: document.getElementById('mock-panel-vb'),
+        ai: document.getElementById('mock-panel-ai'),
+      };
+      const badgeEl = document.getElementById('mock-badge');
+      const vuEl = document.getElementById('mock-vu');
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabs.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const key = btn.dataset.tab;
+          Object.entries(panels).forEach(([k, el]) => {
+            if (el) el.style.display = k === key ? (k === 'ai' ? 'block' : 'grid') : 'none';
+          });
+        });
+      });
+
+      document.querySelectorAll('.mock-pad').forEach((pad) => {
+        pad.addEventListener('click', () => {
+          const parent = pad.closest('.mock-grid');
+          if (parent) parent.querySelectorAll('.mock-pad').forEach((p) => p.classList.remove('active'));
+          pad.classList.add('active');
+          if (badgeEl && pad.dataset.badge) badgeEl.textContent = pad.dataset.badge;
+          if (vuEl) {
+            vuEl.style.width = '92%';
+            setTimeout(() => (vuEl.style.width = '46%'), 260);
+          }
+        });
+      });
+
+      setInterval(() => {
+        if (!vuEl) return;
+        const pct = 28 + Math.round(Math.random() * 44);
+        vuEl.style.width = pct + '%';
+      }, 650);
+
+      // Auto-sync latest version from GitHub Releases + support.json
+      (async () => {
+        try {
+          const res = await fetch('https://api.github.com/repos/MarcosVino/BananaDesk/releases/latest', {
+            headers: { Accept: 'application/vnd.github+json' },
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const ver = (data.tag_name || 'v1.0.1').replace(/^v/i, '');
+            const setup = (data.assets || []).find((a) => a.name === 'BananaDesk-Setup.exe');
+            const zip = (data.assets || []).find((a) => a.name === 'BananaDesk-Setup.zip');
+            const sizeStr = setup ? `${(setup.size / (1024 * 1024)).toFixed(1)} MB` : '~1,4 MB';
+
+            const meta = document.getElementById('release-meta');
+            if (meta) meta.textContent = `Windows 10 e 11 · v${ver} · ${sizeStr} · 100% Grátis`;
+            const lbl = document.getElementById('dl-label');
+            if (lbl) lbl.textContent = `Baixar Instalador v${ver} (${sizeStr})`;
+            const dlSetup = document.getElementById('dl-setup');
+            const navDl = document.getElementById('nav-dl');
+            if (setup && dlSetup) dlSetup.href = setup.browser_download_url;
+            if (setup && navDl) navDl.href = setup.browser_download_url;
+            const dlZip = document.getElementById('dl-zip');
+            if (zip && dlZip) {
+              dlZip.href = zip.browser_download_url;
+              dlZip.textContent = `📦 Versão ZIP (${Math.round(zip.size / 1024)} KB p/ Discord)`;
+            }
+          }
+        } catch {}
+
+        try {
+          const sRes = await fetch('./support.json', { cache: 'no-store' });
+          if (sRes.ok) {
+            const sup = await sRes.json();
+            const desc = document.getElementById('support-desc');
+            const pixBox = document.getElementById('pix-container');
+            const pixVal = document.getElementById('pix-value');
+            const copyBtn = document.getElementById('copy-pix-btn');
+            const donateBtn = document.getElementById('donate-link-btn');
+
+            if (sup.pixKey && sup.pixKey.trim()) {
+              if (desc) desc.textContent = 'Qualquer valor no Pix ajuda a manter o BananaDesk gratuito e sempre atualizado!';
+              if (pixVal) pixVal.textContent = sup.pixKey.trim();
+              if (pixBox) pixBox.style.display = 'flex';
+              if (copyBtn) {
+                copyBtn.addEventListener('click', async () => {
+                  try {
+                    await navigator.clipboard.writeText(sup.pixKey.trim());
+                    copyBtn.textContent = '✅ Copiado!';
+                    setTimeout(() => (copyBtn.textContent = '📋 Copiar Pix'), 2200);
+                  } catch {}
+                });
+              }
+            } else if (desc) {
+              desc.textContent =
+                'O BananaDesk é 100% gratuito e open-source. Deixe uma estrela no GitHub ou compartilhe com a galera do Discord!';
+            }
+
+            if (sup.donateUrl && !sup.donateUrl.includes('#apoiar') && donateBtn) {
+              donateBtn.href = sup.donateUrl;
+              donateBtn.textContent = sup.donateButtonLabel || '💛 Apoiar o BananaDesk';
+            }
+          }
+        } catch {}
+      })();
+    </script>
+  </body>
+</html>
