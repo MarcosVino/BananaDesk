@@ -1,0 +1,543 @@
+<Window x:Class="VoxDeck.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BananaDesk — BananaLab"
+        Width="1180" Height="750" MinWidth="940" MinHeight="620"
+        Background="#14110D" Foreground="#F4EDE1"
+        FontFamily="{StaticResource UiFont}"
+        WindowStartupLocation="CenterScreen"
+        AllowDrop="True" Drop="Window_Drop" DragOver="Window_DragOver">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="86" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="222" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT NAVIGATION SIDEBAR (BananaLab Warm Bark Surface) -->
+        <Border Grid.Row="0" Grid.Column="0" Background="#1B1712" BorderBrush="#332C23" BorderThickness="0,0,1,0">
+            <DockPanel LastChildFill="False">
+                <!-- BananaVox Wordmark + Custom Vector Banana Logo -->
+                <Border DockPanel.Dock="Top" Padding="16,16,16,14" BorderBrush="#332C23" BorderThickness="0,0,0,1" Margin="0,0,0,10">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Custom Vector Banana Tile (same family as BananaLab, banana mark so it never confuses with monkey mark) -->
+                        <Border Width="38" Height="38" CornerRadius="10" Background="#241F18" BorderBrush="#F5C842" BorderThickness="1.5" Margin="0,0,11,0">
+                            <Viewbox Width="28" Height="28">
+                                <Canvas Width="64" Height="64">
+                                    <!-- Subtle voice wave arcs -->
+                                    <Path Data="M16,22 A11,11 0 0,1 25,13" Stroke="#8DBF6A" StrokeThickness="2.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                    <Path Data="M21,25 A7,7 0 0,1 27,19" Stroke="#8DBF6A" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                    <!-- Curved BananaLab banana -->
+                                    <Path Data="M12,44 C22,55 43,52 51,37 C56,28 55,18 48,12 C46,10.5 43.5,12 44.5,15 C46.5,24 41,34 32,40 C24,45 16,44 13,41.5 C11,40.5 10.5,42.5 12,44 Z"
+                                          Fill="#F5C842" Stroke="#4F360C" StrokeThickness="2.4" StrokeLineJoin="Round" />
+                                    <!-- Highlight crescent -->
+                                    <Path Data="M21,45 C32,47 43,41 48,30" Stroke="#FFF3B8" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                    <!-- Stem -->
+                                    <Path Data="M48,12 L53,8" Stroke="#855A14" StrokeThickness="3.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                </Canvas>
+                            </Viewbox>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="BananaDesk" FontFamily="{StaticResource DisplayFont}" FontSize="17" FontWeight="Bold" Foreground="#F4EDE1" />
+                            <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
+                                <TextBlock Text="BANANALAB" FontSize="9.5" FontWeight="Bold" Foreground="#F5C842" />
+                                <TextBlock x:Name="SidebarVersionText" Text=" • v1.0.0" FontSize="9.5" FontWeight="SemiBold" Foreground="#A89C8B" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Navigation Section Label -->
+                <TextBlock DockPanel.Dock="Top" Text="ESTÚDIO" FontSize="10" FontWeight="Bold" Foreground="#A89C8B" Margin="18,4,0,6" />
+
+                <!-- Navigation Items -->
+                <StackPanel DockPanel.Dock="Top">
+                    <RadioButton x:Name="NavSoundboard" Style="{StaticResource NavButton}" Content="🎹   Soundboard" IsChecked="True" Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavVoicebox"   Style="{StaticResource NavButton}" Content="🎭   Voicebox"   Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavAiVoices"   Style="{StaticResource NavButton}" Content="🧬   Vozes IA"   Checked="Nav_Checked" />
+                    <RadioButton x:Name="NavSettings"   Style="{StaticResource NavButton}" Content="⚙️   Áudio &amp; Discord" Checked="Nav_Checked" />
+                </StackPanel>
+
+                <!-- Bottom Live Engine Telemetry Card -->
+                <Border DockPanel.Dock="Bottom" Margin="12" Padding="12" CornerRadius="12" Background="#241F18" BorderBrush="#332C23" BorderThickness="1">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,5">
+                            <Border x:Name="EnginePill" DockPanel.Dock="Right" Background="#248DBF6A" BorderBrush="#6B8DBF6A" BorderThickness="1" CornerRadius="6" Padding="6,1">
+                                <TextBlock x:Name="EnginePillText" Text="LIVE" FontSize="9" FontWeight="Bold" Foreground="#8DBF6A" />
+                            </Border>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse x:Name="EngineStatusDot" Width="8" Height="8" Fill="#8DBF6A" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                <TextBlock Text="MOTOR DE ÁUDIO" FontSize="10" FontWeight="Bold" Foreground="#A89C8B" />
+                            </StackPanel>
+                        </DockPanel>
+                        <TextBlock x:Name="EngineStatusText" Text="Iniciando..." FontSize="11.5" Foreground="#F4EDE1" TextWrapping="Wrap" />
+                        <TextBlock x:Name="MemoryUsageText" Text="RAM: -- MB" FontSize="10.5" FontWeight="SemiBold" Foreground="#F5C842" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </Border>
+
+        <!-- MAIN CONTENT AREA -->
+        <DockPanel Grid.Row="0" Grid.Column="1" Background="#14110D">
+
+            <!-- Automatic GitHub Release Update Banner (shown automatically when a new version drops) -->
+            <Border x:Name="UpdateBanner" DockPanel.Dock="Top" Visibility="Collapsed"
+                    Background="#2A2213" BorderBrush="#F5C842" BorderThickness="0,0,0,1" Padding="18,9">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="BtnInstallUpdate" Style="{StaticResource BananaButton}" Content="⬇️ Atualizar Agora" Padding="12,5" MinHeight="30" FontSize="12" Margin="0,0,8,0" Click="InstallUpdate_Click" />
+                        <Button Style="{StaticResource PillButton}" Content="Depois" Padding="10,5" MinHeight="30" FontSize="11.5" Click="DismissUpdate_Click" />
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,14,0">
+                        <TextBlock x:Name="UpdateBannerTitle" Text="🍌 Nova atualização do BananaDesk disponível!" FontSize="13" FontWeight="Bold" Foreground="#F5C842" />
+                        <TextBlock x:Name="UpdateBannerNotes" Text="" FontSize="11.5" Foreground="#F4EDE1" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Global Hotkey Capture Banner (Banana Gold Highlight) -->
+            <Border x:Name="HotkeyCaptureBanner" DockPanel.Dock="Top" Visibility="Collapsed"
+                    Background="#2A2213" BorderBrush="#F5C842" BorderThickness="1" CornerRadius="8" Padding="14,8" Margin="20,12,20,0">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource PillButton}" Content="Cancelar (Esc)" Padding="10,4" MinHeight="28" FontSize="11.5" Click="CancelCapture_Click" />
+                    <TextBlock x:Name="HotkeyCaptureText" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold" Foreground="#F5C842"
+                               Text="⌨️ Pressione a combinação de teclas desejada (ou Delete para remover)..." />
+                </DockPanel>
+            </Border>
+
+            <Grid>
+
+                <!-- TAB 1: SOUNDBOARD -->
+                <DockPanel x:Name="PanelSoundboard" Visibility="Visible">
+                    <!-- BananaLab Topbar Strip -->
+                    <Border DockPanel.Dock="Top" Background="#1B1712" BorderBrush="#332C23" BorderThickness="0,0,0,1" Padding="22,13">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Grid Width="195" Margin="0,0,12,0">
+                                    <TextBox x:Name="SearchSoundBox" ToolTip="Filtrar sons por nome ou atalho" TextChanged="SearchSoundBox_TextChanged" />
+                                    <TextBlock x:Name="SearchPlaceholder" Text="🔍 Filtrar sons..." IsHitTestVisible="False"
+                                               Foreground="#A89C8B" FontSize="12.5" VerticalAlignment="Center" Margin="12,0,0,0" />
+                                </Grid>
+                                <CheckBox x:Name="OverlapCheck" Content="Sobrepor sons" IsChecked="True" Margin="0,0,14,0" Click="OverlapCheck_Click" />
+                                <Button Style="{StaticResource BananaButton}" Content="+ Adicionar Som" Click="AddSound_Click" />
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Soundboard" FontFamily="{StaticResource DisplayFont}" FontSize="18" FontWeight="Bold" Foreground="#F4EDE1" />
+                                <TextBlock Text="Clique para disparar ou arraste .mp3 / .wav / .ogg em qualquer lugar" FontSize="12" Foreground="#A89C8B" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="22,18,16,14">
+                        <WrapPanel x:Name="SoundPadsPanel" Orientation="Horizontal" />
+                    </ScrollViewer>
+                </DockPanel>
+
+                <!-- TAB 2: VOICEBOX + VOICE LAB -->
+                <DockPanel x:Name="PanelVoicebox" Visibility="Collapsed">
+                    <Border DockPanel.Dock="Top" Background="#1B1712" BorderBrush="#332C23" BorderThickness="0,0,0,1" Padding="22,13">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Right" Background="#241F18" BorderBrush="#332C23" BorderThickness="1" CornerRadius="6" Padding="10,5" VerticalAlignment="Center">
+                                <TextBlock Text="DSP TEMPO REAL • ~15ms" FontSize="11" FontWeight="Bold" Foreground="#F5C842" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Voicebox — Modulador de Voz" FontFamily="{StaticResource DisplayFont}" FontSize="18" FontWeight="Bold" Foreground="#F4EDE1" />
+                                <TextBlock Text="Escolha um efeito pronto ou esculpa sua voz ao vivo no Voice Lab" FontSize="12" Foreground="#A89C8B" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <Grid Margin="22,16,20,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="320" />
+                        </Grid.ColumnDefinitions>
+
+                        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" Margin="0,0,16,0">
+                            <WrapPanel x:Name="VoicePresetsPanel" Orientation="Horizontal" />
+                        </ScrollViewer>
+
+                        <!-- Voice Lab Panel -->
+                        <Border Grid.Column="1" Background="#1B1712" BorderBrush="#332C23" BorderThickness="1" CornerRadius="12" Padding="16">
+                            <DockPanel>
+                                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Style="{StaticResource PillButton}" Content="Reset" Padding="10,4" MinHeight="28" FontSize="11.5" Margin="0,0,6,0" Click="ResetVoiceLab_Click" />
+                                        <Button Style="{StaticResource BananaButton}" Content="Salvar" Padding="12,4" MinHeight="28" FontSize="11.5" Click="SaveCustomPreset_Click" />
+                                    </StackPanel>
+                                    <TextBlock Text="🎛️ Voice Lab" FontFamily="{StaticResource DisplayFont}" FontSize="15.5" FontWeight="Bold" VerticalAlignment="Center" />
+                                </DockPanel>
+
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel x:Name="VoiceLabSliders" />
+                                </ScrollViewer>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                </DockPanel>
+
+                <!-- TAB 3: AI VOICES & ZERO-SHOT CLONING (LOCAL GPU, FREE) -->
+                <DockPanel x:Name="PanelAiVoices" Visibility="Collapsed">
+                    <!-- Topbar Control Strip -->
+                    <Border DockPanel.Dock="Top" Background="#1B1712" BorderBrush="#332C23" BorderThickness="0,0,0,1" Padding="22,13">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <ToggleButton x:Name="AiLiveToggle" Style="{StaticResource DockToggle}" Content="🗣️ Voz IA Ao Vivo: OFF"
+                                              IsChecked="False" Margin="0,0,8,0" Click="AiLiveToggle_Click" />
+                                <Button x:Name="AiPowerBtn" Style="{StaticResource BananaButton}"
+                                        Content="⚡ Ligar Motor IA (GPU)" Click="AiPowerBtn_Click" />
+                            </StackPanel>
+
+                            <StackPanel VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                    <Ellipse x:Name="AiStatusDot" Width="9" Height="9" Fill="#4A4033" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <TextBlock Text="Vozes IA &amp; Clonagem" FontFamily="{StaticResource DisplayFont}" FontSize="18" FontWeight="Bold" Foreground="#F4EDE1" />
+                                    <Border Background="#248DBF6A" BorderBrush="#6B8DBF6A" BorderThickness="1" CornerRadius="6" Padding="7,1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="100% LOCAL • R$ 0,00" FontSize="9.5" FontWeight="Bold" Foreground="#8DBF6A" />
+                                    </Border>
+                                    <Border x:Name="AiHardwareBadge" Background="#241F18" BorderBrush="#332C23" BorderThickness="1" CornerRadius="6" Padding="7,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="AiHardwareBadgeText" Text="Detectando GPU..." FontSize="9.5" FontWeight="SemiBold" Foreground="#B5A893" />
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock x:Name="AiStatusLabel" Text="Motor IA desligado (0 MB VRAM) • Arraste um áudio de fala (3–15s) para clonar"
+                                           FontSize="12" Foreground="#A89C8B" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Body: Cloned Voices Grid (Left) + Live Tuning & Studio Soundboard Cloner (Right) -->
+                    <Grid Margin="22,16,20,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="340" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Left: Cloned Voice Library -->
+                        <DockPanel Grid.Column="0" Margin="0,0,16,0">
+                            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+                                <TextBlock Text="Biblioteca de Clones" FontFamily="{StaticResource DisplayFont}" FontSize="15.5" FontWeight="Bold" Foreground="#F4EDE1" />
+                                <TextBlock Text="Sem limite de tamanho! Arraste áudios ou vídeos/lives inteiras (.mp3/.wav/.mp4/.mkv) — o app minera os trechos mais limpos!" FontSize="11.5" Foreground="#A89C8B" TextWrapping="Wrap" Margin="0,2,0,10" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="BtnAddAiVoice" Style="{StaticResource BananaButton}" Content="+ Clonar Áudio / Live (Sem Limite)" Margin="0,0,8,0" Click="AddAiVoice_Click" />
+                                    <Button x:Name="BtnRecAiRef" Style="{StaticResource PillButton}" Content="🎙️ Gravar Voz do Mic" Click="RecordAiRef_Click" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <WrapPanel x:Name="AiVoicesPanel" Orientation="Horizontal" />
+                            </ScrollViewer>
+                        </DockPanel>
+
+                        <!-- Right: Real-Time Parameters + Studio Soundboard Cloner -->
+                        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <!-- Live Settings Card -->
+                                <Border Background="#1B1712" BorderBrush="#332C23" BorderThickness="1" CornerRadius="12" Padding="16" Margin="0,0,0,12">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,10">
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Style="{StaticResource PillButton}" Content="Padrão" Padding="8,2" MinHeight="24" FontSize="10.5" Margin="0,0,6,0" ToolTip="Aplicar ajustes recomendados para o modo atual" Click="ResetAiNatural_Click" />
+                                                <Border Background="#241F18" BorderBrush="#332C23" BorderThickness="1" CornerRadius="6" Padding="7,2">
+                                                    <TextBlock x:Name="AiInferMsLabel" Text="Infer: -- ms" FontSize="11" FontWeight="Bold" Foreground="#F5C842" />
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock Text="⚙️ Qualidade IA" FontFamily="{StaticResource DisplayFont}" FontSize="14.5" FontWeight="Bold" VerticalAlignment="Center" />
+                                        </DockPanel>
+
+                                        <!-- 3-Tier Model Quality Selector -->
+                                        <Grid Margin="0,0,0,10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="5" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="5" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <ToggleButton x:Name="BtnQualityUltra" Grid.Column="0" Style="{StaticResource DockToggle}"
+                                                          Content="💎 Ultra 44k" IsChecked="True" Padding="5,6" FontSize="11"
+                                                          ToolTip="44.1kHz 128-band BigVGAN v2 + RMVPE F0: mantém sua emoção/risada real, máximo realismo humano!"
+                                                          Click="AiQualityMode_Click" />
+                                            <ToggleButton x:Name="BtnQualityHd" Grid.Column="2" Style="{StaticResource DockToggle}"
+                                                          Content="🏆 HD 22k" IsChecked="False" Padding="5,6" FontSize="11"
+                                                          ToolTip="Whisper + WaveNet + BigVGAN 22kHz: entonação automática pela IA"
+                                                          Click="AiQualityMode_Click" />
+                                            <ToggleButton x:Name="BtnQualityFast" Grid.Column="4" Style="{StaticResource DockToggle}"
+                                                          Content="⚡ Rápido" IsChecked="False" Padding="5,6" FontSize="11"
+                                                          ToolTip="XLSR-Tiny + HiFT: menor atraso para jogos competitivos"
+                                                          Click="AiQualityMode_Click" />
+                                        </Grid>
+
+                                        <!-- Pitch & Expressiveness (Ultra 44kHz F0) -->
+                                        <CheckBox x:Name="AiAutoF0Check" Content="Auto-Tom (ajusta sua entonação real para a voz clonada)" IsChecked="True" FontSize="11.5" Margin="0,0,0,6" Click="AiAutoF0Check_Click" />
+                                        <DockPanel Margin="0,0,0,2">
+                                            <TextBlock x:Name="AiPitchLabel" DockPanel.Dock="Right" Text="0 st" FontSize="11.5" FontWeight="Bold" Foreground="#F5C842" />
+                                            <TextBlock Text="Ajuste Fino de Tom (Ultra 44k)" FontSize="11.5" Foreground="#B5A893" />
+                                        </DockPanel>
+                                        <Slider x:Name="AiPitchSlider" Minimum="-12" Maximum="12" Value="0" IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,0,0,8" ValueChanged="AiParamSlider_Changed" />
+
+                                        <DockPanel Margin="0,0,0,2">
+                                            <TextBlock x:Name="AiStepsLabel" DockPanel.Dock="Right" Text="10" FontSize="11.5" FontWeight="Bold" Foreground="#F5C842" />
+                                            <TextBlock Text="Passos de Difusão (Mais = +Natural)" FontSize="11.5" Foreground="#B5A893" />
+                                        </DockPanel>
+                                        <Slider x:Name="AiStepsSlider" Minimum="4" Maximum="24" Value="10" IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,0,0,8" ValueChanged="AiParamSlider_Changed" />
+
+                                        <DockPanel Margin="0,0,0,2">
+                                            <TextBlock x:Name="AiBlockLabel" DockPanel.Dock="Right" Text="0.90s" FontSize="11.5" FontWeight="Bold" Foreground="#F5C842" />
+                                            <TextBlock Text="Bloco de Fala (Maior = +Fluido)" FontSize="11.5" Foreground="#B5A893" />
+                                        </DockPanel>
+                                        <Slider x:Name="AiBlockSlider" Minimum="0.26" Maximum="1.30" Value="0.90" Margin="0,0,0,8" ValueChanged="AiParamSlider_Changed" />
+
+                                        <DockPanel Margin="0,0,0,2">
+                                            <TextBlock x:Name="AiCfgLabel" DockPanel.Dock="Right" Text="0.65" FontSize="11.5" FontWeight="Bold" Foreground="#F5C842" />
+                                            <TextBlock Text="Fidelidade ao Clone (CFG)" FontSize="11.5" Foreground="#B5A893" />
+                                        </DockPanel>
+                                        <Slider x:Name="AiCfgSlider" Minimum="0.2" Maximum="1.0" Value="0.65" Margin="0,0,0,8" ValueChanged="AiParamSlider_Changed" />
+
+                                        <DockPanel Margin="0,0,0,2">
+                                            <TextBlock x:Name="AiPromptLabel" DockPanel.Dock="Right" Text="6.0s" FontSize="11.5" FontWeight="Bold" Foreground="#F5C842" />
+                                            <TextBlock Text="Prompt Acústico (+ até 60s de identidade)" FontSize="11.5" Foreground="#B5A893" />
+                                        </DockPanel>
+                                        <Slider x:Name="AiPromptSlider" Minimum="2.0" Maximum="25.0" Value="6.0" Margin="0,0,0,6" ValueChanged="AiParamSlider_Changed" />
+
+                                        <!-- Dynamic GPU/Hardware Performance Warning Pill (activates when heavy settings or weak GPU detected) -->
+                                        <Border x:Name="AiPerfWarningBanner" Visibility="Collapsed"
+                                                Background="#2A2213" BorderBrush="#66F5C842" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,4,0,6">
+                                            <TextBlock x:Name="AiPerfWarningText" FontSize="11" Foreground="#F5C842" TextWrapping="Wrap" />
+                                        </Border>
+
+                                        <TextBlock Text="💡 Ultra 44k preserva suas risadas e entonação em 44.1kHz. Lives longas alimentam o super-embedding multi-segmento automaticamente!" FontSize="11" Foreground="#A89C8B" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Offline Studio Cloner -> Soundboard -->
+                                <Border Background="#1B1712" BorderBrush="#4DF5C842" BorderThickness="1" CornerRadius="12" Padding="16">
+                                    <StackPanel>
+                                        <TextBlock Text="🎬 Clonar Frase → Soundboard" FontFamily="{StaticResource DisplayFont}" FontSize="14.5" FontWeight="Bold" Foreground="#F4EDE1" Margin="0,0,0,4" />
+                                        <TextBlock Text="Qualidade estúdio (25 passos): grave sua fala ou escolha um áudio e transforme na voz clonada selecionada!"
+                                                   FontSize="11.5" Foreground="#A89C8B" TextWrapping="Wrap" Margin="0,0,0,10" />
+
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="8" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Button x:Name="BtnRecPhrase" Grid.Column="0" Style="{StaticResource PillButton}" Content="🎙️ Gravar Fala" Click="RecordOfflinePhrase_Click" />
+                                            <Button Grid.Column="2" Style="{StaticResource PillButton}" Content="📂 Escolher Áudio" Click="PickOfflineSource_Click" />
+                                        </Grid>
+
+                                        <TextBlock x:Name="OfflineSourceLabel" Text="Nenhum áudio de origem selecionado" FontSize="11.5" Foreground="#F5C842" TextTrimming="CharacterEllipsis" Margin="0,0,0,10" />
+
+                                        <Button x:Name="BtnRunOfflineClone" Style="{StaticResource BananaButton}"
+                                                Content="✨ Converter e Mandar pro Soundboard" Click="RunOfflineClone_Click" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Grid>
+                </DockPanel>
+
+                <!-- TAB 4: AUDIO ROUTING & DISCORD SETUP -->
+                <DockPanel x:Name="PanelSettings" Visibility="Collapsed">
+                    <Border DockPanel.Dock="Top" Background="#1B1712" BorderBrush="#332C23" BorderThickness="0,0,0,1" Padding="22,13">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Áudio &amp; Discord" FontFamily="{StaticResource DisplayFont}" FontSize="18" FontWeight="Bold" Foreground="#F4EDE1" />
+                            <TextBlock Text="Configure seu microfone, o cabo virtual VB-Cable, Noise Gate e atalhos globais" FontSize="12" Foreground="#A89C8B" />
+                        </StackPanel>
+                    </Border>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,18">
+                        <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+                            <!-- VB-Cable Status Banner -->
+                            <Border x:Name="VbCableBanner" Background="#1D2618" BorderBrush="#6B8DBF6A" BorderThickness="1" CornerRadius="12" Padding="14,12" Margin="0,0,0,16">
+                                <DockPanel>
+                                    <Button x:Name="BtnDownloadVbCable" DockPanel.Dock="Right" Visibility="Collapsed"
+                                            Style="{StaticResource BananaButton}" Content="⬇️ Baixar VB-Cable Grátis"
+                                            Padding="12,5" MinHeight="30" FontSize="12" Margin="12,0,0,0" Click="OpenVbCableSite_Click" />
+                                    <TextBlock x:Name="VbCableBannerText" VerticalAlignment="Center" Text="✅ VB-Audio Virtual Cable detectado e pronto para o Discord!" FontSize="13" FontWeight="SemiBold" Foreground="#8DBF6A" TextWrapping="Wrap" />
+                                </DockPanel>
+                            </Border>
+
+                            <!-- Device Selectors -->
+                            <Border Background="#1B1712" BorderBrush="#332C23" BorderThickness="1" CornerRadius="12" Padding="18" Margin="0,0,0,16">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="210" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="🎙️ Seu Microfone Real:" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#F4EDE1" Margin="0,0,0,12" />
+                                    <ComboBox x:Name="InputDeviceCombo" Grid.Row="0" Grid.Column="1" Margin="0,0,0,12" SelectionChanged="DeviceCombo_Changed" />
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="🔌 Saída Virtual (Discord):" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#F4EDE1" Margin="0,0,0,12" />
+                                    <ComboBox x:Name="VirtualOutputCombo" Grid.Row="1" Grid.Column="1" Margin="0,0,0,12" SelectionChanged="DeviceCombo_Changed" />
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="🎧 Seu Fone (Retorno):" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#F4EDE1" Margin="0,0,0,12" />
+                                    <ComboBox x:Name="MonitorOutputCombo" Grid.Row="2" Grid.Column="1" Margin="0,0,0,12" SelectionChanged="DeviceCombo_Changed" />
+
+                                    <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal" Margin="0,4,0,0">
+                                        <Button Style="{StaticResource BananaButton}" Content="🔄 Atualizar Dispositivos" Click="RefreshDevices_Click" Margin="0,0,14,0" />
+                                        <CheckBox x:Name="MinimizeToTrayCheck" Content="Minimizar para a bandeja (System Tray) ao fechar" IsChecked="True" Click="MinimizeToTrayCheck_Click" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Noise Gate & Global Hotkeys -->
+                            <Grid Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="16" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Background="#1B1712" BorderBrush="#332C23" BorderThickness="1" CornerRadius="12" Padding="16">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,0,0,10">
+                                            <Ellipse x:Name="GateLed" DockPanel.Dock="Right" Width="10" Height="10" Fill="#4A4033" ToolTip="Verde = voz passando | Cinza = ruído cortado" />
+                                            <TextBlock Text="🔇 Noise Gate (Filtro de Ruído)" FontFamily="{StaticResource DisplayFont}" FontSize="14" FontWeight="Bold" />
+                                        </DockPanel>
+                                        <CheckBox x:Name="NoiseGateCheck" Content="Ativar Noise Gate antes dos efeitos" IsChecked="True" Margin="0,0,0,12" Click="NoiseGateCheck_Click" />
+                                        <DockPanel Margin="0,0,0,4">
+                                            <TextBlock x:Name="NoiseGateDbLabel" DockPanel.Dock="Right" Text="-48 dB" FontSize="12" FontWeight="Bold" Foreground="#F5C842" />
+                                            <TextBlock Text="Limite de corte:" FontSize="12" Foreground="#B5A893" />
+                                        </DockPanel>
+                                        <Slider x:Name="NoiseGateSlider" Minimum="-65" Maximum="-15" Value="-48" ValueChanged="NoiseGateSlider_Changed" />
+                                        <TextBlock Text="Ajuste até o LED ficar apagado em silêncio e verde quando você fala." FontSize="11" Foreground="#A89C8B" TextWrapping="Wrap" Margin="0,8,0,0" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" Background="#1B1712" BorderBrush="#332C23" BorderThickness="1" CornerRadius="12" Padding="16">
+                                    <StackPanel>
+                                        <TextBlock Text="⌨️ Atalhos Globais (em jogos)" FontFamily="{StaticResource DisplayFont}" FontSize="14" FontWeight="Bold" Margin="0,0,0,10" />
+                                        <DockPanel Margin="0,0,0,6">
+                                            <Button x:Name="BtnHkStopAll" DockPanel.Dock="Right" Style="{StaticResource PillButton}" Padding="10,3" MinHeight="28" FontSize="11.5" Tag="StopAll" Click="BindGlobalHotkey_Click" />
+                                            <TextBlock Text="Parar todos os sons:" VerticalAlignment="Center" FontSize="12.5" Foreground="#B5A893" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <Button x:Name="BtnHkToggleFx" DockPanel.Dock="Right" Style="{StaticResource PillButton}" Padding="10,3" MinHeight="28" FontSize="11.5" Tag="ToggleFx" Click="BindGlobalHotkey_Click" />
+                                            <TextBlock Text="Ligar/Desligar Modulador:" VerticalAlignment="Center" FontSize="12.5" Foreground="#B5A893" />
+                                        </DockPanel>
+                                        <DockPanel Margin="0,0,0,6">
+                                            <Button x:Name="BtnHkToggleMute" DockPanel.Dock="Right" Style="{StaticResource PillButton}" Padding="10,3" MinHeight="28" FontSize="11.5" Tag="ToggleMute" Click="BindGlobalHotkey_Click" />
+                                            <TextBlock Text="Mutar Microfone:" VerticalAlignment="Center" FontSize="12.5" Foreground="#B5A893" />
+                                        </DockPanel>
+                                        <DockPanel>
+                                            <Button x:Name="BtnHkToggleHear" DockPanel.Dock="Right" Style="{StaticResource PillButton}" Padding="10,3" MinHeight="28" FontSize="11.5" Tag="ToggleHear" Click="BindGlobalHotkey_Click" />
+                                            <TextBlock Text="Me Ouvir (Retorno):" VerticalAlignment="Center" FontSize="12.5" Foreground="#B5A893" />
+                                        </DockPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- Discord Quick Guide -->
+                            <Border Background="#1B1712" BorderBrush="#4DF5C842" BorderThickness="1" CornerRadius="12" Padding="18" Margin="0,0,0,16">
+                                <StackPanel>
+                                    <TextBlock Text="🍌 Como configurar no Discord (2 passos)" FontFamily="{StaticResource DisplayFont}" FontSize="15" FontWeight="Bold" Foreground="#F5C842" Margin="0,0,0,8" />
+                                    <TextBlock FontSize="13" Foreground="#F4EDE1" LineHeight="22" TextWrapping="Wrap"
+                                               Text="1. No Discord, vá em Configurações de Usuário → Voz e Vídeo → Dispositivo de Entrada e selecione:&#x0a;    👉 CABLE Output (VB-Audio Virtual Cable)&#x0a;2. Na mesma tela, DESATIVE: Supressão de Ruído (Krisp), Cancelamento de Eco e Controle Automático de Ganho.&#x0a;    (Isso impede o Discord de cortar seus memes do soundboard e vozes modificadas!)" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Updates & Version Card (BananaLab Family Auto-Update) -->
+                            <Border Background="#1B1712" BorderBrush="#332C23" BorderThickness="1" CornerRadius="12" Padding="16">
+                                <DockPanel>
+                                    <Button x:Name="BtnCheckUpdates" DockPanel.Dock="Right" Style="{StaticResource PillButton}"
+                                            Content="🔄 Verificar Atualizações" Click="CheckUpdates_Click" />
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock x:Name="SettingsVersionTitle" Text="🍌 BananaDesk v1.0.0 — Família BananaLab" FontFamily="{StaticResource DisplayFont}" FontSize="14" FontWeight="Bold" Foreground="#F4EDE1" />
+                                        <TextBlock x:Name="SettingsUpdateStatus" Text="Atualizações automáticas via GitHub Releases ativadas (com verificação SHA-256)." FontSize="11.5" Foreground="#A89C8B" Margin="0,2,0,0" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Grid>
+        </DockPanel>
+
+        <!-- PERSISTENT BOTTOM CONTROL DOCK (BananaLab Warm Bark Surface) -->
+        <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Background="#1B1712" BorderBrush="#332C23" BorderThickness="0,1,0,0" Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="195" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- VU Meters -->
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                    <DockPanel Margin="0,0,0,4">
+                        <TextBlock x:Name="ActivePresetBadge" DockPanel.Dock="Right" Text="Voz Normal" FontSize="10.5" FontWeight="Bold" Foreground="#F5C842" TextTrimming="CharacterEllipsis" MaxWidth="135" />
+                        <TextBlock Text="MIC" FontSize="10" FontWeight="Bold" Foreground="#A89C8B" />
+                    </DockPanel>
+                    <Border Height="7" CornerRadius="4" Background="#14110D" BorderBrush="#332C23" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,7">
+                        <Border x:Name="MicVuFill" HorizontalAlignment="Left" Width="0" CornerRadius="3" Background="#8DBF6A" />
+                    </Border>
+                    <TextBlock Text="SAÍDA (DISCORD)" FontSize="10" FontWeight="Bold" Foreground="#A89C8B" Margin="0,0,0,3" />
+                    <Border Height="7" CornerRadius="4" Background="#14110D" BorderBrush="#332C23" BorderThickness="1" ClipToBounds="True">
+                        <Border x:Name="OutVuFill" HorizontalAlignment="Left" Width="0" CornerRadius="3" Background="#F5C842" />
+                    </Border>
+                </StackPanel>
+
+                <!-- Quick Toggles -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,16,0">
+                    <ToggleButton x:Name="ToggleFxBtn" Style="{StaticResource DockToggle}" Content="🎭 Modulador" IsChecked="True" Margin="0,0,8,0" Click="ToggleFxBtn_Click" />
+                    <ToggleButton x:Name="ToggleHearBtn" Style="{StaticResource DockToggle}" Content="🎧 Me Ouvir" IsChecked="False" Margin="0,0,8,0" Click="ToggleHearBtn_Click" />
+                    <ToggleButton x:Name="ToggleMuteBtn" Style="{StaticResource DangerDockToggle}" Content="🎙️ Mic Ativo" IsChecked="False" Click="ToggleMuteBtn_Click" />
+                </StackPanel>
+
+                <!-- Compact Volume Mixers -->
+                <Grid Grid.Column="2" VerticalAlignment="Center" Margin="6,0,16,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <DockPanel>
+                            <TextBlock x:Name="MicVolLabel" DockPanel.Dock="Right" Text="100%" FontSize="11" FontWeight="Bold" Foreground="#F4EDE1" />
+                            <TextBlock Text="🎙️ Mic" FontSize="11" Foreground="#B5A893" />
+                        </DockPanel>
+                        <Slider x:Name="MicVolSlider" Minimum="0" Maximum="2.0" Value="1.0" ValueChanged="MixerSlider_Changed" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <DockPanel>
+                            <TextBlock x:Name="SbCableVolLabel" DockPanel.Dock="Right" Text="85%" FontSize="11" FontWeight="Bold" Foreground="#F4EDE1" />
+                            <TextBlock Text="📢 Sons Discord" FontSize="11" Foreground="#B5A893" />
+                        </DockPanel>
+                        <Slider x:Name="SbCableVolSlider" Minimum="0" Maximum="1.5" Value="0.85" ValueChanged="MixerSlider_Changed" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="4">
+                        <DockPanel>
+                            <TextBlock x:Name="SbMonVolLabel" DockPanel.Dock="Right" Text="65%" FontSize="11" FontWeight="Bold" Foreground="#F4EDE1" />
+                            <TextBlock Text="🎧 Sons Fone" FontSize="11" Foreground="#B5A893" />
+                        </DockPanel>
+                        <Slider x:Name="SbMonVolSlider" Minimum="0" Maximum="1.5" Value="0.65" ValueChanged="MixerSlider_Changed" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Panic Stop All Button -->
+                <Button Grid.Column="3" Style="{StaticResource DangerButton}"
+                        Padding="18,10" MinHeight="42" FontSize="13" Click="StopAllSounds_Click"
+                        ToolTip="Interrompe imediatamente todos os sons do Soundboard">
+                    <TextBlock Text="⏹ PARAR SONS" FontWeight="Bold" />
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

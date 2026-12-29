@@ -1,0 +1,24 @@
+# Build outputs & packages
+**/bin/
+**/obj/
+dist/
+*.user
+*.suo
+.vs/
+
+# Optional local AI runtime & downloaded multi-GB HuggingFace checkpoints (never commit to GitHub!)
+ai-worker/.venv/
+ai-worker/seed-vc/
+ai-worker/voices/
+ai-worker/**/__pycache__/
+*.pth
+*.pt
+*.bin
+*.onnx
+*.safetensors
+
+# Temp & logs
+*.log
+*.tmp
+*.old
+*.new
