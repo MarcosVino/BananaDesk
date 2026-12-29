@@ -640,7 +640,7 @@ a {
   color: var(--text-2);
 }
 
-/* WinRAR-style Donation Section */
+/* Community Support Section */
 .support-card {
   background: linear-gradient(135deg, rgba(245, 200, 66, 0.09), rgba(27, 23, 18, 0.96) 55%);
   border: 1px solid rgba(245, 200, 66, 0.36);
@@ -652,7 +652,7 @@ a {
   align-items: center;
 }
 
-.winrar-badge {
+.support-badge {
   display: inline-flex;
   align-items: center;
   gap: 7px;

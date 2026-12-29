@@ -33,6 +33,7 @@ public sealed class AiVoiceStage : IVoiceStage, IDisposable
     private Thread? _streamThread;
     private volatile bool _stopStreamThread;
     private volatile bool _intentionalStop;
+    private volatile bool _disposed;
     private Task<(bool Ok, string Message)>? _inflightStart;
 
     private volatile bool _liveActive;
@@ -341,7 +342,10 @@ public sealed class AiVoiceStage : IVoiceStage, IDisposable
             _liveActive = false;
             _isReady = false;
             _stopStreamThread = true;
-            _txSignal.Set();
+            if (!_disposed)
+            {
+                try { _txSignal.Set(); } catch (ObjectDisposedException) { }
+            }
 
             try
             {
@@ -672,7 +676,9 @@ public sealed class AiVoiceStage : IVoiceStage, IDisposable
 
     public void Dispose()
     {
+        if (_disposed) return;
         StopEngine();
-        _txSignal.Dispose();
+        _disposed = true;
+        try { _txSignal.Dispose(); } catch { }
     }
 }

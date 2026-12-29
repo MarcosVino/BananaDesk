@@ -21,7 +21,7 @@ public sealed record UpdateCheckResult(
 /// </summary>
 public static class AppUpdater
 {
-    public const string CurrentVersion = "1.0.2";
+    public const string CurrentVersion = "1.0.3";
     public const string RepoOwner = "MarcosVino";
     public const string RepoName = "BananaDesk";
     public const string ReleasesLatestUrl = $"https://github.com/{RepoOwner}/{RepoName}/releases/latest";

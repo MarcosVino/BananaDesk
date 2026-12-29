@@ -6,10 +6,10 @@ namespace VoxDeck;
 public sealed class SupportConfig
 {
     public bool Enabled { get; set; } = true;
-    public string Title { get; set; } = "Curtiu o BananaDesk? Paga um café pro dev! ☕🍌";
+    public string Title { get; set; } = "Curtiu o BananaDesk? Apoie o projeto! 💛🍌";
     public string Subtitle { get; set; } =
-        "Tipo o WinRAR: o BananaDesk é 100% gratuito para sempre e você pode fechar esta janela e continuar usando TUDO sem pagar nada.\n\n" +
-        "Se o app te rendeu boas risadas no Discord com a galera, qualquer doação voluntária ajuda a manter o projeto vivo e cheio de atualizações!";
+        "O BananaDesk é 100% gratuito e sem limitações — você pode fechar esta janela e continuar usando todos os recursos normalmente.\n\n" +
+        "Se o app está te divertindo nas calls do Discord com a galera, qualquer doação voluntária ajuda a manter o projeto vivo e cheio de atualizações!";
     public string PixKey { get; set; } = "";
     public string PixLabel { get; set; } = "Chave Pix (Copia e Cola)";
     public string DonateUrl { get; set; } = "https://marcosvino.github.io/BananaDesk/#apoiar";
@@ -19,7 +19,7 @@ public sealed class SupportConfig
 }
 
 /// <summary>
-/// Polite WinRAR-style donation reminder:
+/// Polite voluntary donation reminder:
 /// - 100% free forever, zero locked features, zero countdown nagging
 /// - Pulls remote site/support.json so Pix/donation link can be updated anytime without a new .exe!
 /// </summary>

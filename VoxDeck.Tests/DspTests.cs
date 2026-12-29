@@ -266,7 +266,7 @@ public class DspTests
     }
 
     [Fact]
-    public void SupportManager_FollowsPoliteWinRarCadence()
+    public void SupportManager_FollowsPoliteReminderCadence()
     {
         var sup = new SupportConfig { Enabled = true, RemindAfterLaunches = 3, RemindEveryDays = 5 };
         var now = new DateTime(2026, 12, 29, 18, 0, 0, DateTimeKind.Utc);

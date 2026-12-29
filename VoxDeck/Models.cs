@@ -103,7 +103,7 @@ public sealed class AppConfig
     // Phase 2: Local Zero-Shot AI Voice Cloning (Seed-VC Ultra 44.1kHz F0 / HD / Fast GPU)
     public string? ActiveAiVoiceId { get; set; }
     public string AiQualityMode { get; set; } = ""; // "ultra" (44.1kHz F0) | "hd" (22kHz WaveNet) | "fast" (XLSR-Tiny)
-    public int AiDiffusionSteps { get; set; } = 10;
+    public int AiDiffusionSteps { get; set; } = 14;
     public float AiCfgRate { get; set; } = 0.65f;
     public float AiBlockTimeSec { get; set; } = 0.90f;
     public float AiMaxPromptSec { get; set; } = 6.0f;
@@ -111,7 +111,7 @@ public sealed class AppConfig
     public float AiPitchShift { get; set; } = 0.0f;
     public bool AiWarningDismissed { get; set; }
 
-    // WinRAR-style friendly donation reminder tracking
+    // Voluntary community support reminder tracking
     public int LaunchCount { get; set; }
     public string? LastSupportPromptUtc { get; set; }
     public bool IsSupporter { get; set; }

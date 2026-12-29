@@ -16,6 +16,7 @@ import os
 import socket
 import struct
 import sys
+import threading
 import time
 import types
 import warnings
@@ -837,7 +838,24 @@ class SeedVcEngine:
         return time.perf_counter() - t0
 
 
+def _start_parent_stdin_watchdog() -> None:
+    """Exit cleanly if the parent BananaDesk process dies and closes our stdin pipe."""
+    if sys.stdin is None or sys.stdin.isatty():
+        return
+
+    def _watch() -> None:
+        try:
+            while sys.stdin.read(64):
+                pass
+        except Exception:
+            pass
+        os._exit(0)
+
+    threading.Thread(target=_watch, daemon=True, name="parent-watchdog").start()
+
+
 def run_server(port: int, quality: str, fp16: bool) -> None:
+    _start_parent_stdin_watchdog()
     engine = SeedVcEngine(quality=quality, fp16=fp16)
 
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -873,16 +891,17 @@ def run_server(port: int, quality: str, fp16: bool) -> None:
 
                     elif opcode == OP_SET_REFERENCE:
                         req = json.loads(payload.decode("utf-8"))
-                        engine.diffusion_steps = int(req.get("diffusion_steps", engine.diffusion_steps))
-                        engine.cfg_rate = float(req.get("cfg_rate", engine.cfg_rate))
+                        engine.diffusion_steps = int(np.clip(req.get("diffusion_steps", engine.diffusion_steps), 2, 30))
+                        engine.cfg_rate = float(np.clip(req.get("cfg_rate", engine.cfg_rate), 0.2, 0.85))
                         engine.auto_f0_adjust = bool(req.get("auto_f0", engine.auto_f0_adjust))
-                        engine.pitch_shift = float(req.get("pitch_shift", engine.pitch_shift))
+                        engine.pitch_shift = float(np.clip(req.get("pitch_shift", engine.pitch_shift), -12.0, 12.0))
                         if "block_time" in req:
                             engine._init_stream_buffers(float(req["block_time"]))
                         if "vad_db" in req:
                             vad_db = min(-50.0, float(req["vad_db"]))
                             engine.vad_threshold = 10.0 ** (vad_db / 20.0)
-                        engine.set_reference(req["path"], float(req.get("max_prompt_s", engine.max_prompt_s)))
+                        prompt_s = float(np.clip(req.get("max_prompt_s", engine.max_prompt_s), 2.0, 12.0))
+                        engine.set_reference(req["path"], prompt_s)
                         resp = json.dumps({
                             "ok": True, "gpu": engine.gpu_name, "vram_mb": engine.vram_mb(),
                             "reference": engine.reference_path, "quality": engine.quality
@@ -894,7 +913,7 @@ def run_server(port: int, quality: str, fp16: bool) -> None:
                         if "diffusion_steps" in req:
                             engine.diffusion_steps = int(np.clip(req["diffusion_steps"], 2, 30))
                         if "cfg_rate" in req:
-                            engine.cfg_rate = float(np.clip(req["cfg_rate"], 0.0, 1.0))
+                            engine.cfg_rate = float(np.clip(req["cfg_rate"], 0.2, 0.85))
                         if "auto_f0" in req:
                             engine.auto_f0_adjust = bool(req["auto_f0"])
                         if "pitch_shift" in req:

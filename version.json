@@ -1,8 +1,8 @@
 {
-    "version":  "1.0.2",
+    "version":  "1.0.3",
     "size":  "~1.06 MB",
-    "url":  "https://github.com/MarcosVino/BananaDesk/releases/download/v1.0.2/BananaDesk.exe",
-    "setupUrl":  "https://github.com/MarcosVino/BananaDesk/releases/download/v1.0.2/BananaDesk-Setup.exe",
-    "notes":  "v1.0.2: Corrigido recorte nos botoes do aviso de desempenho da IA (altura automatica) e barra de titulo escura BananaLab em todos os modais.",
-    "sha256":  "243481320b18d6ea327f7aa601b2ae0caab68134d4268810c0ca6e3c8aa4926c"
+    "url":  "https://github.com/MarcosVino/BananaDesk/releases/download/v1.0.3/BananaDesk.exe",
+    "setupUrl":  "https://github.com/MarcosVino/BananaDesk/releases/download/v1.0.3/BananaDesk-Setup.exe",
+    "notes":  "v1.0.3: Texto limpo no aviso de apoio, qualidade Ultra 44k otimizada (14 passos / CFG 0.65 / prompt 6s), travas contra distorcao/atraso na IA e watchdog contra processos orfaos na GPU.",
+    "sha256":  "ba4771259197e653cfd916203caa9eac1e89b5fbd98585051475aa6ada185b9f"
 }

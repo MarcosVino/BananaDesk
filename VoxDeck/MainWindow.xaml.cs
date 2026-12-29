@@ -120,7 +120,7 @@ public partial class MainWindow : Window
         await Task.Delay(2500);
         await CheckUpdatesInternalAsync(silent: true);
 
-        // Polite WinRAR-style periodic donation prompt (never interrupts --tray startup or 1st/2nd open)
+        // Polite periodic voluntary support reminder (never interrupts --tray startup or 1st/2nd open)
         if (!App.StartMinimizedToTray && SupportManager.ShouldShowPeriodicReminder(_config, _supportConfig, DateTime.UtcNow))
         {
             await Task.Delay(2000);
@@ -130,7 +130,7 @@ public partial class MainWindow : Window
                 {
                     _config.LastSupportPromptUtc = DateTime.UtcNow.ToString("O");
                     SaveConfigSafe();
-                    ShowWinRarSupportDialog();
+                    ShowSupportDialog();
                 }
             });
         }
@@ -147,17 +147,17 @@ public partial class MainWindow : Window
     private async void OpenSupportDialog_Click(object sender, RoutedEventArgs e)
     {
         try { _supportConfig = await SupportManager.FetchConfigAsync(); } catch { }
-        ShowWinRarSupportDialog();
+        ShowSupportDialog();
     }
 
-    private void ShowWinRarSupportDialog()
+    private void ShowSupportDialog()
     {
         var sup = _supportConfig;
-        var dlg = CreateThemedDialog("Apoie o BananaDesk — Estilo WinRAR", 530);
+        var dlg = CreateThemedDialog("Apoie o BananaDesk — BananaLab", 530);
 
         var root = new StackPanel { Margin = new Thickness(22) };
 
-        // WinRAR humor pill
+        // Free-forever project badge
         var pill = new Border
         {
             HorizontalAlignment = HorizontalAlignment.Left,
@@ -169,7 +169,7 @@ public partial class MainWindow : Window
             Margin = new Thickness(0, 0, 0, 10),
             Child = new TextBlock
             {
-                Text = $"🍌 LICENÇA ESTILO WINRAR • ABERTURA #{Math.Max(1, _config.LaunchCount)} (GRÁTIS INFINITO)",
+                Text = "🍌 100% GRATUITO PARA SEMPRE • PROJETO INDEPENDENTE",
                 FontSize = 10, FontWeight = FontWeights.Bold, Foreground = BrushFromHex("#F5C842")
             }
         };
@@ -755,12 +755,17 @@ public partial class MainWindow : Window
         BtnQualityUltra.IsChecked = mode == "ultra";
         BtnQualityHd.IsChecked = mode == "hd";
         BtnQualityFast.IsChecked = mode == "fast";
+        _config.AiPitchShift = Math.Clamp(_config.AiPitchShift, -12f, 12f);
+        _config.AiDiffusionSteps = Math.Clamp(_config.AiDiffusionSteps, 4, 24);
+        _config.AiBlockTimeSec = Math.Clamp(_config.AiBlockTimeSec, 0.26f, 1.30f);
+        _config.AiCfgRate = Math.Clamp(_config.AiCfgRate, 0.30f, 0.85f);
+        _config.AiMaxPromptSec = Math.Clamp(_config.AiMaxPromptSec, 2.0f, 10.0f);
         AiAutoF0Check.IsChecked = _config.AiAutoF0;
-        AiPitchSlider.Value = Math.Clamp(_config.AiPitchShift, -12f, 12f);
-        AiStepsSlider.Value = Math.Clamp(_config.AiDiffusionSteps, 4, 24);
-        AiBlockSlider.Value = Math.Clamp(_config.AiBlockTimeSec, 0.26f, 1.30f);
-        AiCfgSlider.Value = Math.Clamp(_config.AiCfgRate, 0.2f, 1.0f);
-        AiPromptSlider.Value = Math.Clamp(_config.AiMaxPromptSec, 2.0f, 25.0f);
+        AiPitchSlider.Value = _config.AiPitchShift;
+        AiStepsSlider.Value = _config.AiDiffusionSteps;
+        AiBlockSlider.Value = _config.AiBlockTimeSec;
+        AiCfgSlider.Value = _config.AiCfgRate;
+        AiPromptSlider.Value = _config.AiMaxPromptSec;
         AiPitchLabel.Text = $"{_config.AiPitchShift:+0;-0;0} st";
         AiStepsLabel.Text = $"{_config.AiDiffusionSteps}";
         AiBlockLabel.Text = $"{_config.AiBlockTimeSec:0.00}s";
@@ -1217,7 +1222,7 @@ public partial class MainWindow : Window
     {
         if (mode == "ultra")
         {
-            _config.AiDiffusionSteps = 10;
+            _config.AiDiffusionSteps = 14;
             _config.AiBlockTimeSec = 0.90f;
             _config.AiCfgRate = 0.65f;
             _config.AiMaxPromptSec = 6.0f;
@@ -1226,7 +1231,7 @@ public partial class MainWindow : Window
         }
         else if (mode == "hd")
         {
-            _config.AiDiffusionSteps = 8;
+            _config.AiDiffusionSteps = 10;
             _config.AiBlockTimeSec = 0.80f;
             _config.AiCfgRate = 0.65f;
             _config.AiMaxPromptSec = 5.0f;
@@ -1243,9 +1248,20 @@ public partial class MainWindow : Window
         SaveConfigSafe();
         if (_aiVoice.IsRunning)
         {
-            _ = _aiVoice.UpdateParamsAsync(
-                _config.AiDiffusionSteps, _config.AiCfgRate, _config.AiBlockTimeSec,
-                _config.NoiseGateThresholdDb, _config.AiAutoF0, _config.AiPitchShift);
+            var active = _config.AiVoices.FirstOrDefault(v => v.Id == _config.ActiveAiVoiceId);
+            if (active != null)
+            {
+                _ = _aiVoice.SetReferenceAsync(
+                    active.ReferenceWavPath, _config.AiDiffusionSteps, _config.AiCfgRate,
+                    _config.AiBlockTimeSec, _config.AiMaxPromptSec, _config.NoiseGateThresholdDb,
+                    _config.AiAutoF0, _config.AiPitchShift);
+            }
+            else
+            {
+                _ = _aiVoice.UpdateParamsAsync(
+                    _config.AiDiffusionSteps, _config.AiCfgRate, _config.AiBlockTimeSec,
+                    _config.NoiseGateThresholdDb, _config.AiAutoF0, _config.AiPitchShift);
+            }
         }
     }
 
